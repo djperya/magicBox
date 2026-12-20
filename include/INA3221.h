@@ -23,7 +23,7 @@ class INA3221 {
     uint16_t readback = 0;
     if (!readRegister(0x00, readback, errorCode)) return false;
     if (readback != CONTINUOUS_ALL_CHANNELS_CONFIG) {
-      errorCode = 0xFF;  // Register responded, but configuration did not stick.
+      errorCode = 0xFF;  // Регістр відповів, але конфігурацію не збережено.
       return false;
     }
     return true;
@@ -60,13 +60,13 @@ class INA3221 {
   bool readRegister(uint8_t reg, uint16_t& value, uint8_t& errorCode) {
     wire_.beginTransmission(address_);
     wire_.write(reg);
-    // INA3221 keeps the register pointer across STOP, avoiding ESP32-C3
-    // Wire's failing i2cWriteReadNonStop path on this board/core combination.
+    // INA3221 зберігає вказівник регістра після сигналу STOP. Це дає змогу
+    // уникнути проблемного шляху i2cWriteReadNonStop у Wire на цій платі та ядрі.
     errorCode = wire_.endTransmission(true);
     if (errorCode != 0) return false;
     if (wire_.requestFrom(address_, static_cast<uint8_t>(2)) != 2) {
       while (wire_.available()) wire_.read();
-      errorCode = 0xFE;  // Address phase succeeded, but two bytes were not returned.
+      errorCode = 0xFE;  // Адресу підтверджено, але два байти не отримано.
       return false;
     }
     const int high = wire_.read();

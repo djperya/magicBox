@@ -75,11 +75,11 @@ body[data-design="energy"] .info span:nth-child(even){color:#b7c5ca}
 @media(max-width:800px){body[data-design="energy"] .flow-cards{grid-template-columns:1fr 28px 1.2fr 28px 1fr}body[data-design="energy"] .side,body[data-design="energy"] .system,body[data-design="energy"] .history,body[data-design="energy"] .restore{grid-column:span 12}}
 @media(max-width:620px){body[data-design="energy"] .flow-cards{grid-template-columns:1fr;gap:7px}body[data-design="energy"] .flow-item{min-height:112px}body[data-design="energy"] .flow-arrow{height:20px;line-height:20px;transform:rotate(90deg)}body[data-design="energy"] .shell{padding:16px 12px 28px}body[data-design="energy"] .hero{align-items:flex-start;flex-direction:column}body[data-design="energy"] .voltage{grid-column:span 12}body[data-design="energy"] .flow-reading{font-size:28px}}
 
-/* The technical schematic is opt-in; other themes use the existing diagram. */
+/* Технічна схема вмикається окремо; інші теми використовують наявну діаграму. */
 .energy-svg.technical-svg{display:none}
 body.theme-loading{visibility:hidden}
 
-/* === UPS Telemetry Obsidian (Schematic + Animated Flows) === */
+/* === Телеметрія ДБЖ Obsidian (схема та анімовані потоки) === */
 body[data-design="obsidian"]{--bg:#0c1116;--panel:#121a22;--panel2:#17212b;--line:#263442;--text:#e6eef7;--muted:#8295a9;--cyan:#38bdf8;--green:#34d399;--amber:#f59e0b;--red:#f87171;--blue:#60a5fa;background:#0c1116;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 body[data-design="obsidian"] .shell{max-width:1300px;padding:18px 20px 34px}
 body[data-design="obsidian"] .top{padding-bottom:14px;border-bottom:1px solid #263442;margin-bottom:12px}
@@ -164,7 +164,7 @@ body[data-design="obsidian"] .footer{font:9px "JetBrains Mono",ui-monospace,mono
 @media(max-width:900px){body[data-design="obsidian"] .side,body[data-design="obsidian"] .history,body[data-design="obsidian"] .system{grid-column:span 12}body[data-design="obsidian"] .restore,body[data-design="obsidian"] .firmwareCard{grid-column:span 6}}
 @media(max-width:620px){body[data-design="obsidian"] .shell{padding:16px 12px 28px}body[data-design="obsidian"] .voltage,body[data-design="obsidian"] .restore,body[data-design="obsidian"] .firmwareCard{grid-column:span 12}body[data-design="obsidian"] .hero{align-items:flex-start;flex-direction:column}body[data-design="obsidian"] .technical-svg .node-title{font-size:11px}body[data-design="obsidian"] .technical-svg .node-caption{font-size:8px}}
 
-/* === Technical energy schematic === */
+/* === Технічна схема енергопотоків === */
 body[data-design="technical"]{--bg:#0c1116;--panel:#121a22;--panel2:#17212b;--line:#263442;--text:#e6eef7;--muted:#8295a9;--cyan:#38bdf8;--green:#34d399;--amber:#f59e0b;--red:#f87171;--blue:#60a5fa;background:#0c1116;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 body[data-design="technical"] .shell{max-width:1300px;padding:18px 20px 34px}
 body[data-design="technical"] .top{padding-bottom:14px;border-bottom:1px solid #263442;margin-bottom:12px}

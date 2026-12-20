@@ -76,7 +76,7 @@ void scanBus() {
   }
   Serial.printf("INA3221 config readback: 0x%04X%s\n", registerValue,
                 registerValue == INA3221_CONFIG ? " (OK)" : " (mismatch)");
-  delay(100);  // Allow the first continuous-conversion results to settle.
+  delay(100);  // Даємо першим результатам безперервного вимірювання стабілізуватися.
 
   for (uint8_t channel = 1; channel <= 3; ++channel) {
     const uint8_t reg = static_cast<uint8_t>(0x02 + (channel - 1) * 2);

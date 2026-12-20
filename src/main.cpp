@@ -11,14 +11,14 @@
 #include "WebPages.h"
 #include "box3_secrets.h"
 
-// Wi-Fi
+// Підключення до Wi-Fi
 
-// Авторизация веб-панели
+// Авторизація вебпанелі
 
-// Настройки
+// Налаштування
 #define MOSFET_PIN 10
 
-// INA3221 I2C pins reuse GPIOs released from the former ADC inputs.
+// Для I2C INA3221 використовуються GPIO, які раніше були задіяні входами АЦП.
 constexpr uint8_t INA3221_SDA_PIN = 0;
 constexpr uint8_t INA3221_SCL_PIN = 1;
 constexpr uint8_t INA3221_I2C_ADDRESS = 0x40;
@@ -290,7 +290,7 @@ void applyRgbColor(uint32_t color, float brightness = 1.0f) {
   const uint8_t red = static_cast<uint8_t>(((color >> 16) & 0xFF) * brightness);
   const uint8_t green = static_cast<uint8_t>(((color >> 8) & 0xFF) * brightness);
   const uint8_t blue = static_cast<uint8_t>((color & 0xFF) * brightness);
-  // Common-anode channels are active-low; common-cathode channels are active-high.
+  // Для спільного анода канали активні на LOW, для спільного катода — на HIGH.
   analogWrite(rgbRedPin, rgbCommonAnode ? 255 - red : red);
   analogWrite(rgbGreenPin, rgbCommonAnode ? 255 - green : green);
   analogWrite(rgbBluePin, rgbCommonAnode ? 255 - blue : blue);
@@ -507,7 +507,7 @@ bool chargingReadingsHealthy(uint32_t nowMs) {
     return false;
   }
 
-  // Reject a disconnected battery sense input and impossible channel voltages.
+  // Відхиляємо від'єднаний вхід вимірювання акумулятора та неможливі напруги каналів.
   return batteryReading.voltageV >= BATTERY_MIN_VALID_V &&
          batteryReading.voltageV <= BATTERY_MAX_VALID_V &&
          busReading.voltageV <= INA_CHANNEL_MAX_VALID_V &&
@@ -947,12 +947,12 @@ String makeApiStatus() {
 }
 
 void setup() {
-  // Безопасное состояние MOSFET
+  // Безпечний стан MOSFET
   digitalWrite(MOSFET_PIN, LOW);
   pinMode(MOSFET_PIN, OUTPUT);
 
   Serial.begin(115200);
-  // Match the proven scanner startup interval before bringing up the I2C bus.
+  // Перед запуском шини I2C витримуємо інтервал, перевірений у діагностичній прошивці.
   delay(1200);
 
   Serial.println("\nUPS Web starting");
@@ -985,7 +985,7 @@ void setup() {
   Serial.print("IP: ");
   Serial.println(WiFi.localIP());
 
-  // Главная страница
+  // Головна сторінка
   server.on("/", HTTP_GET, []() {
     if (!checkAuth()) return;
     server.send_P(200, "text/html", MAIN_HTML);
@@ -996,7 +996,7 @@ void setup() {
     server.send_P(200, "text/html", SETTINGS_HTML);
   });
 
-  // Статус системы
+  // Стан системи
   server.on("/status", HTTP_GET, []() {
     if (!checkAuth()) return;
 
@@ -1012,13 +1012,13 @@ void setup() {
     server.send(200, "application/json", json);
   });
 
-  // Расширенный API оставляет legacy /status без изменения структуры.
+  // Розширений API зберігає сумісність зі старою структурою відповіді /status.
   server.on("/api/status", HTTP_GET, []() {
     if (!checkAuth()) return;
     server.send(200, "application/json", makeApiStatus());
   });
 
-  // Порог используется только для подписи NO POWER и иллюстративной схемы.
+  // Поріг використовується лише для напису про відсутність живлення та схеми.
   server.on("/charger-threshold", HTTP_POST, []() {
     if (!checkAuth()) return;
     if (!server.hasArg("threshold")) {
@@ -1041,7 +1041,7 @@ void setup() {
     server.send(200, "text/plain", "OK");
   });
 
-  // Цвета физического RGB LED можно менять только через авторизованный API.
+  // Кольори фізичного RGB-світлодіода можна змінювати лише через авторизований API.
   server.on("/rgb", HTTP_POST, []() {
     if (!checkAuth()) return;
 
@@ -1080,7 +1080,7 @@ void setup() {
     server.send(200, "text/plain", "OK");
   });
 
-  // Управление MOSFET
+  // Керування MOSFET
   server.on("/gpio", HTTP_POST, []() {
     if (!checkAuth()) return;
 
@@ -1141,13 +1141,13 @@ void setup() {
     server.send(200, "text/plain", "OK");
   });
 
-  // Страница обновления
+  // Сторінка оновлення
   server.on("/update", HTTP_GET, []() {
     if (!checkAuth()) return;
     server.send_P(200, "text/html", UPDATE_HTML);
   });
 
-  // Загрузка прошивки
+  // Завантаження прошивки
   server.on("/update", HTTP_POST,
     []() {
       if (!checkAuth()) return;
@@ -1166,7 +1166,7 @@ void setup() {
     },
 
     []() {
-      // Проверяем авторизацию до обработки файла
+      // Перевіряємо авторизацію до обробки файла.
       if (!checkAuth()) {
         return;
       }
@@ -1176,7 +1176,7 @@ void setup() {
       if (upload.status == UPLOAD_FILE_START) {
         Serial.printf("Update: %s\n", upload.filename.c_str());
 
-        // Во время обновления MOSFET выключен
+        // Під час оновлення MOSFET вимкнений.
         digitalWrite(MOSFET_PIN, LOW);
         otaInProgress = true;
         updateRgbStatus(millis());
