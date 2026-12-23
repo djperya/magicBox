@@ -22,3 +22,4 @@
 
 ![Вебінтерфейс magicBox](web.png)
 ![Схематика підключення](schematic.png)
+![Світлина magicBox](MagicBox.png)
