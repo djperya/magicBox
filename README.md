@@ -21,3 +21,4 @@
 Діагностика I²C: `pio run -e esp32-c3-i2c-scan`
 
 ![Вебінтерфейс magicBox](web.png)
+![Схематика підключення](schematic.png)
