@@ -11,9 +11,7 @@
 #include "WebPages.h"
 #include "box3_secrets.h"
 
-// Підключення до Wi-Fi
-
-// Авторизація вебпанелі
+// Налаштування підключення до Wi-Fi та Авторизація вебпанелі в файлі "box3_secrets.h"
 
 // Налаштування
 #define MOSFET_PIN 10
